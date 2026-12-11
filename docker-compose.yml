@@ -1,0 +1,12 @@
+services:
+  infinity-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: infinity-ai:local
+    container_name: infinity-ai
+    env_file:
+      - ${INFINITY_AI_ENV_FILE:-./.env}
+    ports:
+      - "${INFINITY_AI_BIND_HOST:-127.0.0.1}:${INFINITY_AI_BIND_PORT:-8000}:8000"
+    restart: unless-stopped
